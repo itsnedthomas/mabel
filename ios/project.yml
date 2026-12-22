@@ -1,0 +1,63 @@
+name: Mabel
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    # Debug keeps its sample screens but runs as fast as the shipped app.
+    SWIFT_OPTIMIZATION_LEVEL: "-O"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Mabel:
+    type: application
+    platform: iOS
+    sources: [Mabel]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MABEL_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Mabel/Info.plist
+      properties:
+        CFBundleDisplayName: Mabel
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Light
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Mabel uses the camera to see the book cover you point it at.
+        MabelServerHost: $(MABEL_SERVER_HOST)
+        MabelAppToken: $(MABEL_APP_TOKEN)
+  MabelTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MabelTests
+        excludes: [Fixtures]
+      - path: MabelTests/Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: Mabel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MABEL_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Mabel:
+    build:
+      targets: {Mabel: all, MabelTests: [test]}
+    test:
+      targets: [MabelTests]

@@ -1,0 +1,7 @@
+// Your own values live in Secrets.xcconfig, which is never committed.
+// Copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in.
+MABEL_SERVER_HOST =
+MABEL_APP_TOKEN =
+MABEL_BUNDLE_ID = com.example.mabel
+DEVELOPMENT_TEAM =
+#include? "Secrets.xcconfig"
